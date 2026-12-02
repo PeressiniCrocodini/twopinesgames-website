@@ -1,0 +1,143 @@
+/* Two Pines Games – studio design (v3). Game pages add their own sheet (yeti.css). */
+:root{
+  --bone:#f4f1ea;
+  --bone-2:#e9e4d8;
+  --ink:#161616;
+  --pine:#1d4a38;
+  --pine-d:#143528;
+  --moss:#b7c4a3;
+  --amber:#e0a72e;
+  --grey:#5f5d57;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:1.08rem;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+p{margin:0 0 1em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.display,.s-h1,.s-h2,.s-h3{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:115%;letter-spacing:-.01em;line-height:.95;margin:0 0 .5em;text-transform:uppercase}
+.s-h1{font-size:clamp(3rem,10vw,9rem)}
+.s-h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.s-h3{font-size:1.25rem;line-height:1.1}
+.eyebrow{font-family:"Archivo",sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:0 0 14px}
+
+/* ---------- header (shared by every page) ---------- */
+.s-header{background:var(--ink);color:var(--bone);font-family:"Instrument Sans",sans-serif}
+.s-header .wrap{display:flex;align-items:center;gap:36px;min-height:78px;flex-wrap:wrap}
+.s-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--bone)}
+.s-brand img{width:38px;height:38px}
+.s-brand b{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:125%;font-size:1.25rem;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.s-brand small{display:block;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:125%;font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;opacity:.7;margin-top:3px}
+.s-nav{display:flex;gap:26px;flex-wrap:wrap;margin-right:auto}
+.s-nav a{text-decoration:none;font-weight:600;font-size:.98rem;color:#cfcac0;padding:4px 0;border-bottom:2px solid transparent}
+.s-nav a:hover{color:#fff}
+.s-nav a[aria-current="page"]{color:#fff;border-bottom-color:var(--amber)}
+.s-social{display:flex;gap:18px;font-size:.88rem;font-weight:600}
+.s-social a{color:#cfcac0;text-decoration:none}
+.s-social a:hover{color:#fff}
+
+/* ---------- buttons ---------- */
+.s-btn{display:inline-block;font-family:"Archivo",sans-serif;font-weight:700;font-stretch:110%;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border:2px solid currentColor;color:var(--ink);background:transparent}
+.s-btn:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.s-btn.solid{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.s-btn.solid:hover{background:var(--pine);border-color:var(--pine)}
+.s-btn.light{color:var(--bone)}
+.s-btn.light:hover{background:var(--bone);color:var(--pine);border-color:var(--bone)}
+
+/* ---------- studio hero ---------- */
+.s-hero{background:var(--pine);color:var(--bone);padding:90px 0 0;overflow:hidden}
+.s-hero .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.s-hero .s-h1{margin:0;color:var(--bone)}
+.s-hero .s-h1 span{display:block;color:var(--moss)}
+.s-hero .intro{max-width:34ch;font-size:1.25rem;color:#dfe6d6;margin:28px 0 0}
+.s-hero .mark{width:clamp(140px,20vw,260px);margin-bottom:-8px;opacity:.95}
+.s-ticker{background:var(--amber);color:var(--ink);margin-top:70px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.s-ticker .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:58px;flex-wrap:wrap;font-weight:600}
+.s-ticker a{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem}
+
+/* ---------- sections ---------- */
+.s-section{padding:96px 0}
+.s-row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.s-row .s-h2{margin:0}
+
+/* game tiles */
+.tiles{display:grid;grid-template-columns:7fr 5fr;gap:28px}
+.tile{display:block;text-decoration:none;color:var(--ink)}
+.tile .cover{aspect-ratio:16/9;overflow:hidden;background:var(--bone-2);position:relative}
+.tile .cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.tile:hover .cover img{transform:scale(1.03)}
+.tile .meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-top:16px;border-top:2px solid var(--ink);margin-top:16px}
+.tile .meta .s-h3{margin:0}
+.tile .meta span{font-size:.92rem;color:var(--grey);white-space:nowrap}
+.tile p{color:var(--grey);margin:8px 0 0;font-size:1rem}
+.tile .badge{position:absolute;left:16px;top:16px;background:var(--ink);color:var(--bone);font-family:"Archivo",sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px}
+.tile.next .cover{display:grid;place-items:center;background:var(--bone-2);border:2px dashed #b9b2a3}
+.tile.next .cover img{width:34%;height:auto;opacity:.18;object-fit:contain}
+
+/* about */
+.s-about{background:var(--bone-2)}
+.s-about .wrap{display:grid;grid-template-columns:5fr 7fr;gap:70px;align-items:start}
+.s-about p{font-size:1.22rem;max-width:46ch}
+.s-facts{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink);max-width:46ch}
+.s-facts li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #c8c1b2;font-size:1rem}
+.s-facts li b{font-weight:600;color:var(--grey)}
+
+/* ---------- footer (shared) ---------- */
+.s-footer{background:var(--ink);color:#cfcac0;padding:72px 0 34px;font-family:"Instrument Sans",sans-serif;font-size:1rem;line-height:1.6}
+.s-footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
+.s-footer h3{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:1rem;letter-spacing:.04em;color:#fff;margin:0 0 14px}
+.s-footer ul{list-style:none;padding:0;margin:0}
+.s-footer li{margin-bottom:6px}
+.s-footer a{color:#e8e3d8;text-decoration:none}
+.s-footer a:hover{text-decoration:underline}
+.s-news{display:flex;gap:0;max-width:440px;margin-top:6px}
+.s-news input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:2px solid #57544e;border-right:0;background:#222;color:#fff}
+.s-news button{font-family:"Archivo",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;padding:0 18px;border:2px solid var(--bone);background:var(--bone);color:var(--ink);cursor:not-allowed}
+.s-footer .tiny{font-size:.85rem;color:#8e8a82;margin-top:8px}
+.s-footer .bottom{margin-top:60px;padding-top:20px;border-top:1px solid #34322e;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.88rem;color:#8e8a82}
+.s-footer .bottom img{width:28px;height:28px;opacity:.6}
+
+/* ---------- simple studio pages ---------- */
+.s-pagehead{background:var(--pine);color:var(--bone);padding:80px 0 56px}
+.s-pagehead .s-h1{font-size:clamp(2.6rem,7vw,5.6rem);margin:0}
+.s-pagehead p{max-width:52ch;font-size:1.2rem;color:#dfe6d6;margin:20px 0 0}
+.s-two{display:grid;grid-template-columns:5fr 6fr;gap:70px;align-items:start}
+.s-table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+.s-table th,.s-table td{text-align:left;padding:12px 0;border-bottom:1px solid #c8c1b2;vertical-align:top;font-size:1rem}
+.s-table th{width:40%;font-weight:600;color:var(--grey);padding-right:16px}
+.s-warn{border:2px solid var(--ink);background:#f3dfa6;padding:16px 20px;font-weight:600}
+.s-prose{max-width:760px}
+.s-prose h2{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:1.5rem;margin:1.6em 0 .5em}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .s-hero .wrap,.tiles,.s-about .wrap,.s-two,.s-footer .grid{grid-template-columns:1fr}
+  .s-hero .mark{display:none}
+  .s-section{padding:64px 0}
+  .s-about .wrap,.s-two{gap:30px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .s-header .wrap{gap:10px 22px;padding-top:14px;padding-bottom:14px}
+  .s-social{display:none}
+  .s-nav{gap:18px;width:100%}
+  .s-hero{padding-top:56px}
+  .s-ticker{margin-top:48px}
+  .tile .meta{flex-direction:column;gap:2px}
+  .s-table th,.s-table td{display:block;width:100%;padding:4px 0}
+  .s-table th{border-bottom:0;padding-top:12px}
+}
+
+/* ---------- live version additions (02.12.2026) ---------- */
+.s-social .soon{color:#8e8a82;font-size:.88rem;font-weight:600}
+.s-footer .soon{color:#8e8a82}
+.s-ticker .soon{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;opacity:.75}
+.s-prose h3{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:110%;text-transform:uppercase;font-size:1.05rem;margin:1.4em 0 .4em}
+.s-prose .muted{color:var(--grey);font-size:.95rem}
+.s-prose hr{border:0;border-top:2px solid var(--ink);margin:56px 0 8px}
+.yeti .btn.is-soon{cursor:default;opacity:.9}
+.s-404{padding:120px 0}
