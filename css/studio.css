@@ -141,3 +141,9 @@ p{margin:0 0 1em}
 .s-prose hr{border:0;border-top:2px solid var(--ink);margin:56px 0 8px}
 .yeti .btn.is-soon{cursor:default;opacity:.9}
 .s-404{padding:120px 0}
+/* press kit assets (06.12.2026) */
+.s-assets{display:block;border:2px solid var(--ink);margin:0 0 14px;background:#0b1330}
+.s-assets img{width:100%;height:auto}
+.s-dl{list-style:none;padding:0;margin:0 0 1em;border-top:2px solid var(--ink)}
+.s-dl li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #c8c1b2;font-size:1rem}
+.s-dl span{color:var(--grey);font-size:.9rem;white-space:nowrap}
