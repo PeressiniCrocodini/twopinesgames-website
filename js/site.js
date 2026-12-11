@@ -41,3 +41,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
   });
 });
+
+/* Discord-Einladung ohne Absendernamen: frischen Link aus dem Server-Widget holen
+   (Widget-Links laufen nach 24 h ab und werden von Discord erneuert). */
+(function () {
+  fetch("https://discord.com/api/guilds/1577627630218514442/widget.json")
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      if (!d || !d.instant_invite) return;
+      document.querySelectorAll('a[href*="discord.com/invite/"]').forEach(a => {
+        a.setAttribute("href", d.instant_invite);
+      });
+    })
+    .catch(() => {});
+})();
